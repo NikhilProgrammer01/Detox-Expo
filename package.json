@@ -29,15 +29,22 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "detox": "^20.51.4",
+    "jest": "^30.4.2",
+    "jest-circus": "^30.4.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "e2e:build": "detox build --configuration android.emu.debug",
+    "e2e:test": "detox test --configuration android.emu.debug",
+    "e2e:test:verbose": "detox test --configuration android.emu.debug --loglevel verbose",
+    "e2e": "node scripts/e2e.js"
   },
   "private": true
 }
